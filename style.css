@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+.bannerImg {
+  animation: rotateImg 8s infinite ease-in-out;
+}
+
+@keyframes rotateImg {
+  0% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+
+  50% {
+    border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+  }
+
+  100% {
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+}
+
+::-webkit-scrollbar {
+  background: #dcccbc;
+  /* width: 15px; */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #87814b;
+  border-radius: 20px;
+  border: 4px solid transparent;
+  background-clip: content-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  background: #87814b;
+  bottom: 0;
+  left: 0;
+  transition: .7s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+.heading {
+  position: relative;
+}
+
+
+.heading::after,
+.heading::before {
+  content: "";
+  position: absolute;
+  width: 20%;
+  height: 10px;
+  top: 50%;
+}
+
+
+.aboutHeading::after,
+.aboutHeading::before {
+  width: 50%;
+}
+
+.heading::after {
+  background: linear-gradient(to left, #87814b, transparent);
+}
+
+.heading::before {
+  background: linear-gradient(to right, #87814b, transparent);
+  left: 7%;
+}
+
+.aboutHeading::before {
+  left: -50%;
+}
+
+.orderHeading::before {
+  left: 23%;
+}
+
+.tabBtn.activeSelection {
+  background: #87814b;
+  color: white;
+}
+
+.tabContent {
+  display: none;
+}
+
+.tabContent.activeTabContenet {
+  display: block;
+}
